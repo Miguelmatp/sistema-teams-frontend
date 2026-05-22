@@ -1,0 +1,68 @@
+.contentAll{
+  box-shadow:  0 0 1rem #ddd;
+  width: calc(100% - 4rem);
+  height: calc(100% - 4rem);
+  overflow: hidden;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  display: flex;
+}
+.contentAll .content{
+  padding: 2rem;
+  width: 100%;
+  overflow-y: auto;
+
+}
+.contentAll .sidebar{
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  background-color: var(--primary);
+
+}
+.sidebar .navLink {
+    background-color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    color: var(--primary);
+    font-weight: 600;
+}
+.contentAll .topSidebar{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contentAll .topSidebar > h2{
+  color: white;
+}
+.sidebar .menu{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contentAll aside.sidebar{
+
+}
+.sidebar .navLink.active{
+  background-color: var(--secundary);
+}
+.ctnUser{
+  display: flex;
+  gap: 1rem;
+  padding: var(--padding);
+  background-color: white;
+  border-radius: var(--border-radius);
+}
+.ctnUser .user{
+  display: flex;
+  flex-direction: column;
+}
+
+.ctnUser .user p{
+  font-size: 0.85rem;
+  color: var(--primary);
+}
+.ctnUser .user p.name{
+  font-size: .9rem;
+  font-weight: 600;
+}

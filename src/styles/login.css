@@ -1,0 +1,184 @@
+
+/* FORMULARIO */
+form{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+form button{
+    background-color: var(--primary);
+    color: white;
+}
+.triple__form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+.double__form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+.double__form2{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 20% 1fr;
+    gap: 0.5rem;
+}
+.input-field {
+    position: relative;
+    width: 100%;
+}
+
+.input-field textarea{
+    width: 100% !important;
+    height: 5rem  !important;
+    overflow: auto;
+    border-radius: var(--border-radius);
+    padding: 0.5rem 0.8rem;
+}
+.ctnTextArea{
+    height: 5rem;
+}
+.input-field .char-counter{
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    font-size: 0.8rem;
+
+}
+.input-field input:disabled, .input-field select:disabled{
+    border: 1px solid var(--form-border-disabled) !important;
+    color: var(--form-txt-disabled) !important;
+}
+.input-field input:disabled~label,.input-field select:disabled~label{
+    color: var(--form-txt-disabled) !important;
+}
+.input-field select:invalid {
+    /* color: var(--formulario-primario); */
+    color: var(--form-txt);
+}
+
+.input-field label {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    color: var(--black);
+    font-size: 0.9rem;
+    transform: translate(0, -50%);
+    pointer-events: none;
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+
+.input-field input,
+.input-field select {
+    width: 100%;
+    border-radius: var(--border-radius);
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--form-border-sinfocus);
+    font-size: 0.8rem;
+    box-sizing: border-box;
+    background-color: var(--white);
+    height: 2.4rem;
+}
+.input-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23000000" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 0.3rem center;
+    background-size: 1rem;
+    padding-right: 2.2rem;
+    color: var(--form-txt);
+    /* color de texto por defecto */
+}
+
+/* FLECHA */
+
+.input-field input:focus,
+/* .input-field input:valid, */
+.input-field input:not(:placeholder-shown),
+.input-field textarea:focus,
+.input-field select:focus,
+.input-field select:valid {
+    outline: none;
+    /* border: 1px solid var(--form-txt); */
+}
+
+.input-field input:focus~label,
+/* .input-field input:valid~label */
+.input-field input:not(:placeholder-shown)~label,
+.input-field select:focus~label,
+.input-field select:valid~label,
+.input-field textarea:valid~label,
+.input-field textarea:focus~label,
+.input-field input:disabled~label,
+.input-field select:disabled~label{
+    white-space: nowrap;
+    border-radius: var(--border-radius);
+    background-color: #fff;
+    padding: 1px 5px;
+    top: 0;
+    left: 0.5rem;
+    font-size: 0.7rem;
+    color: var(--form-txt);
+    font-weight: 600;
+}
+/* FORMULARIO INVALIDO */ 
+
+/* ❌ INPUT inválido (con texto ingresado pero no válido) */
+.input-field input:invalid:not(:focus):not(:placeholder-shown) {
+    border: 1px solid var(--rojo)  !important;
+}
+
+/* ❌ LABEL rojo si el input es inválido y hay algo escrito */
+.input-field input:invalid:not(:focus):not(:placeholder-shown)~label {
+    top: 0;
+    left: 0.5rem;
+    font-size: 0.7rem;
+    color: var(--rojo) !important;
+    font-weight: 600;
+    background-color: #fff;
+    padding: 1px 5px;
+    white-space: nowrap;
+    border-radius: var(--border-radius);
+}
+
+.input-field input.invalid,
+.input-field select.invalid{
+    border: 1px solid var(--rojo) !important;
+}
+
+
+.input-field input.invalid~label,
+.input-field select.invalid~label {
+    top: 0;
+    left: 0.5rem;
+    font-size: 0.7rem;
+    color: var(--rojo) !important;
+    font-weight: 600;
+    background-color: #fff;
+    padding: 1px 5px;
+    white-space: nowrap;
+    border-radius: var(--border-radius);
+}
+/* FIN DE FORMULARIO INVALIDO */
+
+
+.ctnLogin{
+    background-color: var(--white);
+    width: 20rem;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+}

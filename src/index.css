@@ -1,0 +1,89 @@
+*{
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    font-family: poppins;
+    box-sizing: border-box;
+}
+:root{
+    --primary: #095df1;
+    --primary: #095df1;
+    --alt: #0a2777;
+    --secundary: #b0eafe;
+    --white: white;
+    --border-radius: 0.5rem;
+    --padding: 0.5rem 1rem;
+    /* FOMRULARIO */
+    --formulario-primario: #8d8d8d;
+    --formulario-borde: black;
+    --formBg: trasparent;
+    --form-text: white;
+    --form-text-alter: #323639;
+    --form-txt-disabled: #8d8d8d;
+    --form-border-disabled: #ddd;
+    /* --form-border-sinfocus: #ddd; */
+    --form-border-sinfocus: #969696;
+    --form-txt: #323639;
+    --input-bg: rgb(255,255,255,0.15);
+    --input-txt: white;
+    --input-txt-option: black;
+    --input-border: white;
+}
+
+#root{
+    /* background-color: var(--primary); */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+button{
+    border: none;
+    padding: 5px 10px;
+    border-radius: var(--border-radius);
+    height: 2.4rem;
+    cursor: pointer;
+}
+p{
+    font-size: 1.2rem;
+}
+h1{
+    font-size: 2.5rem;
+}
+h2{
+    font-size: 2rem;
+}
+h3{
+    font-size: 1.5rem;
+}
+.ctnPopup{
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0, 0, 0, 0.2);
+}
+.ctnPopup h3{
+    width: 100%;
+    text-align: center;
+}
+
+.ctnPopup .popup{
+    position: relative;
+    top: 50%;
+    left: 50%;
+    width: 30rem;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 1rem #ddd;
+    padding: 2rem;
+    background-color: white;
+    z-index: 2;
+    border-radius: var(--border-radius);
+    max-height: 80%;
+    overflow-y: auto;
+}
