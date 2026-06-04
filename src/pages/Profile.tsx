@@ -44,9 +44,10 @@ export default function Profile() {
       first_name: user.profile?.first_name ?? "",
       last_name: user.profile?.last_name ?? "",
       district: user.profile?.district ?? "",
-      birth_date: user.profile?.birth_date ?? "",
-      hire_date: user.profile?.hire_date ?? "",
+      birth_date: user.profile?.birth_date?.slice(0,10) ?? "",
+      hire_date: user.profile?.hire_date?.slice(0,10) ?? "",
       civil_status_id: user.profile?.civil_status_id ?? "",
+      job_title: user.profile?.job_title ?? "",
       profile_photo: null,
     });
   }, [user]);
@@ -184,6 +185,16 @@ export default function Profile() {
                   <input type="text" value={formPersonal.district ?? ""} placeholder="" onChange={(e) => setFormPersonal({ ...formPersonal, district: e.target.value })}/>
                   <label htmlFor="">Distrito</label>
                 </div>
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={formPersonal.job_title ?? ""} // <- mostrar job_title
+                      onChange={(e) =>
+                        setFormPersonal({ ...formPersonal, job_title: e.target.value })
+                      }
+                    />
+                    <label>Cargo</label>
+                  </div>
                 
                 <div className="input-field">
                   <select value={formPersonal.civil_status_id ?? ""} onChange={(e) => setFormPersonal({ ...formPersonal, civil_status_id: e.target.value })} required>

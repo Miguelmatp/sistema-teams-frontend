@@ -34,26 +34,27 @@ export interface UpdateMyProfilePayload {
 }
 
 export const updateMyProfileRequest = async (
-  payload: UpdateMyProfilePayload
+  payload: UpdateMyProfilePayload & { job_title?: string }
 ): Promise<UserProfile> => {
+  // Creamos formData para archivos
   const formData = new FormData();
-
-  formData.append("_method", "PUT");
   formData.append("first_name", payload.first_name);
   formData.append("last_name", payload.last_name ?? "");
   formData.append("district", payload.district ?? "");
   formData.append("birth_date", payload.birth_date ?? "");
   formData.append("hire_date", payload.hire_date ?? "");
-
   if (payload.civil_status_id) {
     formData.append("civil_status_id", String(payload.civil_status_id));
   }
-
   if (payload.profile_photo) {
     formData.append("profile_photo", payload.profile_photo);
   }
+  if (payload.job_title) {
+    formData.append("job_title", payload.job_title);
+  }
 
-  const response = await api.post<{ profile: UserProfile }>("/me/profile", formData, {
+  // Hacemos PUT directo
+  const response = await api.put<{ profile: UserProfile }>("/me/profile", formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },

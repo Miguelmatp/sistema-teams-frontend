@@ -7,11 +7,11 @@
 }
 :root{
     --primary: #095df1;
-    --primary: #095df1;
+    --primary: #052659;
     --alt: #0a2777;
-    --secundary: #b0eafe;
+    --secundary: #0a2777;
     --white: white;
-    --border-radius: 0.5rem;
+    --border-radius: 0.65rem;
     --padding: 0.5rem 1rem;
     /* FOMRULARIO */
     --formulario-primario: #8d8d8d;
@@ -21,8 +21,8 @@
     --form-text-alter: #323639;
     --form-txt-disabled: #8d8d8d;
     --form-border-disabled: #ddd;
-    /* --form-border-sinfocus: #ddd; */
-    --form-border-sinfocus: #969696;
+    --form-border-sinfocus: #ddd;
+    /* --form-border-sinfocus: #969696; */
     --form-txt: #323639;
     --input-bg: rgb(255,255,255,0.15);
     --input-txt: white;
@@ -51,13 +51,13 @@ p{
     font-size: 1.2rem;
 }
 h1{
-    font-size: 2.5rem;
+    font-size: 2.3rem;
 }
 h2{
-    font-size: 2rem;
+    font-size: 1.8rem;
 }
 h3{
-    font-size: 1.5rem;
+    font-size: 1.4rem;
 }
 .ctnPopup{
     position: absolute;

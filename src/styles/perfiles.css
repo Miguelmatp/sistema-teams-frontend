@@ -1,0 +1,18 @@
+.ctnPerfiles{
+    display: flex;
+    gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+.ctnPerfiles .itemPerfil{
+    padding: 1rem;
+    border: 1px solid var(--form-border-sinfocus);
+    border-radius: 1rem;
+    /* width: 20rem; */
+}
+.ctnPerfiles .itemPerfil h2{
+    text-align: center;
+}
+.ctnPerfiles .itemPerfil .mail{
+    font-size: 1rem;
+}

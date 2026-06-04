@@ -21,13 +21,34 @@ export default function ProfilesList() {
     <div>
       <h1>Perfiles</h1>
 
-      <div className="profilesGrid">
+      <div className="profilesContainer">
         {users.map((user) => (
-          <Link to={`/profiles/${user.id}`} key={user.id} className="profileCard">
-            <h2>{user.profile?.first_name ?? user.name}</h2>
-            <p>{user.email}</p>
-            <span>{user.role?.name}</span>
-          </Link>
+          <div key={user.id} className="profileCard">
+            {/* Imagen */}
+            <img src={user.profile?.profile_photo || ""} alt={`Foto de ${user.profile?.first_name ?? user.name}`} className="profilePhoto" />
+
+            {/* Nombre */}
+            <h2 className="profileName">{user.profile?.first_name ?? user.name}</h2>
+
+            {/* Cargo */}
+            <p className="profileRole">{user.profile?.job_title ?? "Sin cargo"}</p>
+
+            {/* Area / subarea */}
+            <p className="profileArea">
+              {user.subArea?.name ? `${user.subArea?.area?.name} > ${user.subArea?.name}` : "Sin área"}
+            </p>
+
+            {/* Email */}
+            <p className="profileEmail">{user.email}</p>
+
+            {/* Rol */}
+            <span className="profileUserRole">{user.role?.name}</span>
+
+            {/* Botón */}
+            <Link to={`/profiles/${user.id}`} className="viewProfileBtn">
+              Ver perfil
+            </Link>
+          </div>
         ))}
       </div>
     </div>

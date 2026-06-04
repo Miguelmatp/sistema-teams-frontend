@@ -41,6 +41,7 @@ export default function ProfileDetail() {
         <p>Correo: {user.email}</p>
         <p>Usuario: {user.username}</p>
         <p>Rol: {user.role?.name}</p>
+        <p>Cargo: {user.role?.name}</p>
         <p>Estado: {user.status ? "Activo" : "Inactivo"}</p>
       </section>
 
