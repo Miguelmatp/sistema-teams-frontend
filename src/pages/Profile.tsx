@@ -3,7 +3,7 @@ import { useAuthStore } from "../store/useAuthStore";
 import { getUserPreferencesRequest, updateUserPreferencesRequest } from "../api/preferencesApi";
 import { updateMyProfileRequest } from "../api/authApi";
 import api from "../api/axios";
-
+import "../styles/profile.css"
 interface CivilStatus {
   id: number;
   name: string;
@@ -23,6 +23,10 @@ export default function Profile() {
   const [isSaving, setIsSaving] = useState(false);
   const [message, setMessage] = useState("");
 
+  /* PESTAÑAS  */
+  const [activeTab, setActiveTab] = useState<
+    "acceso" | "laborales" | "personales" | "preferencias"
+  >("acceso");
   // Cargar preferencias y catálogo de civil status
   useEffect(() => {
     if (!user) return;
@@ -59,7 +63,18 @@ export default function Profile() {
     setIsSaving(true);
     setMessage("");
     try {
-      await updateMyProfileRequest(formPersonal);
+      await updateMyProfileRequest({
+        first_name: formPersonal.first_name,
+        last_name: formPersonal.last_name || null,
+        district: formPersonal.district || null,
+        birth_date: formPersonal.birth_date || null,
+        hire_date: formPersonal.hire_date || null,
+        civil_status_id: formPersonal.civil_status_id
+          ? Number(formPersonal.civil_status_id)
+          : null,
+        profile_photo: null,
+        job_title: formPersonal.job_title || null,
+      });
       await loadUser();
       setIsModalPersonalOpen(false);
       setMessage("Datos personales actualizados correctamente.");
@@ -91,78 +106,424 @@ export default function Profile() {
   const civilStatusName = civilStatuses.find((c) => c.id === Number(user.profile?.civil_status_id))?.name ?? "Sin registrar";
 
   return (
-    <div>
+    <div className="ctnPerfil">
       <h1>Mi perfil</h1>
+      <div className="perfil">
+        <div className="ctnImg">
+        </div>
+        <div className="ctnInfo">
+          <h2>{user.profile?.first_name ?? "Sin nombre"} {user.profile?.last_name ?? ""}</h2>
+          <p>{user.profile?.job_title ?? "Sin puesto"}</p>
+          <div></div>
+        </div>
+      </div>
       {message && <p>{message}</p>}
+      <div className="tabsPerfil">
+        <button
+          type="button"
+          className={activeTab === "acceso" ? "tab active" : "tab"}
+          onClick={() => setActiveTab("acceso")}
+        >
+          Datos de acceso
+        </button>
 
-      {/* Datos de acceso */}
-      <section>
-        <h2>Datos de acceso</h2>
-        <p>Nombre: {user.name}</p>
-        <p>Correo: {user.email}</p>
-        <p>Usuario: {user.username}</p>
-        <p>Rol: {user.role?.name}</p>
-        <p>Estado: {user.status ? "Activo" : "Inactivo"}</p>
-      </section>
+        <button
+          type="button"
+          className={activeTab === "laborales" ? "tab active" : "tab"}
+          onClick={() => setActiveTab("laborales")}
+        >
+          Datos laborales
+        </button>
 
-      {/* Datos personales */}
-      <section>
-        <h2>Datos personales</h2>
-        <p>Nombres: {user.profile?.first_name ?? "Sin registrar"}</p>
-        <p>Apellidos: {user.profile?.last_name ?? "Sin registrar"}</p>
-        <p>Distrito: {user.profile?.district ?? "Sin registrar"}</p>
-        <p>Fecha de nacimiento: {user.profile?.birth_date ?? "Sin registrar"}</p>
-        <p>Fecha de ingreso: {user.profile?.hire_date ?? "Sin registrar"}</p>
-        <p>Estado civil: {civilStatusName}</p>
-        <p>Foto: {user.profile?.profile_photo ? "Registrada" : "Sin registrar"}</p>
-        <button onClick={() => setIsModalPersonalOpen(true)}>Editar Datos Personales</button>
-      </section>
+        <button
+          type="button"
+          className={activeTab === "personales" ? "tab active" : "tab"}
+          onClick={() => setActiveTab("personales")}
+        >
+          Datos personales
+        </button>
 
-      {/* Preferencias */}
-      <section>
-        <h2>Preferencias</h2>
-        {preferences ? (
-          <>
-            <h3>Música</h3>
-            <p>Género: {preferences.music?.genre ?? "Sin registrar"}</p>
-            <p>Canción: {preferences.music?.song ?? "Sin registrar"}</p>
+        <button
+          type="button"
+          className={activeTab === "preferencias" ? "tab active" : "tab"}
+          onClick={() => setActiveTab("preferencias")}
+        >
+          Preferencias
+        </button>
+      </div>
 
-            <h3>Astrología</h3>
-            <p>Signo zodiacal: {preferences.astrology?.zodiac_sign ?? "Sin registrar"}</p>
-            <p>Signo lunar: {preferences.astrology?.moon_sign ?? "Sin registrar"}</p>
-            <p>Signo solar: {preferences.astrology?.sun_sign ?? "Sin registrar"}</p>
-            <p>Ascendente: {preferences.astrology?.rising_sign ?? "Sin registrar"}</p>
+      <div className="ctnPerfilDatos">
+        {/* DATOS DE ACCESO */}
+        {activeTab === "acceso" && (
+          <section className="datosAcceso">
+            <div className="double__form">
+              <div className="input-field">
+                <input type="text" value={user.name ?? "Sin registrar"} readOnly placeholder=""/>
+                <label>Nombre</label>
+              </div>
 
-            <h3>Deportes</h3>
-            <p>Deporte: {preferences.sports?.sport ?? "Sin registrar"}</p>
-            <p>Equipo: {preferences.sports?.team ?? "Sin registrar"}</p>
+              <div className="input-field">
+                <input type="text" value={user.email ?? "Sin registrar"} readOnly placeholder=""/>
+                <label>Correo</label>
+              </div>
+            </div>
 
-            <h3>Entretenimiento</h3>
-            <p>Película: {preferences.entertainment?.movie ?? "Sin registrar"}</p>
-            <p>Género: {preferences.entertainment?.movie_genre ?? "Sin registrar"}</p>
-            <p>Superhéroe: {preferences.entertainment?.superhero ?? "Sin registrar"}</p>
+            <div className="double__form">
+              <div className="input-field">
+                <input type="text" value={user.username ?? "Sin registrar"} readOnly placeholder=""/>
+                <label>Usuario</label>
+              </div>
 
-            <h3>Mascotas</h3>
-            <p>Mascota: {preferences.pets?.pet ?? "Sin registrar"}</p>
-            <p>Animal favorito: {preferences.pets?.favorite_animal ?? "Sin registrar"}</p>
+              <div className="input-field">
+                <input type="text" value={user.role?.name ?? "Sin rol"} readOnly placeholder=""/>
+                <label>Rol</label>
+              </div>
+            </div>
 
-            <h3>Extra</h3>
-            <p>Crush: {preferences.extra?.crush ?? "Sin registrar"}</p>
-            <p>Estación: {preferences.extra?.season ?? "Sin registrar"}</p>
-            <p>Hobby: {preferences.extra?.hobby ?? "Sin registrar"}</p>
-
-            <h3>Comida</h3>
-            <p>Pollo: {preferences.food?.chicken ?? "Sin registrar"}</p>
-            <p>Postre: {preferences.food?.dessert ?? "Sin registrar"}</p>
-            <p>Bebida: {preferences.food?.drink ?? "Sin registrar"}</p>
-            <p>Bebida alcohólica: {preferences.food?.alcoholic_drink ?? "Sin registrar"}</p>
-            <p>Fruta: {preferences.food?.fruit ?? "Sin registrar"}</p>
-            <button onClick={() => setIsModalPreferencesOpen(true)}>Editar Preferencias</button>
-          </>
-        ) : (
-          <p>Cargando preferencias...</p>
+            <div className="input-field">
+              <input type="text" value={user.status ? "Activo" : "Inactivo"} readOnly placeholder=""/>
+              <label>Estado</label>
+            </div>
+          </section>
         )}
-      </section>
+
+        {/* DATOS LABORALES */}
+        {activeTab === "laborales" && (
+          <section className="datosLaborales">
+            <div className="double__form">
+              <div className="input-field">
+                <input type="text" value={user?.sub_area?.area?.name ?? "Sin área"} readOnly placeholder=""/>
+                <label>Área</label>
+              </div>
+
+              <div className="input-field">
+                <input type="text" value={user?.sub_area?.name ?? "Sin subárea"} readOnly placeholder=""/>
+                <label>Subárea</label>
+              </div>
+            </div>
+
+            <div className="input-field">
+              <input type="text" value={user.profile?.job_title ?? "Sin puesto"} readOnly placeholder=""/>
+              <label>Puesto</label>
+            </div>
+          </section>
+        )}
+
+        {/* DATOS PERSONALES */}
+        {activeTab === "personales" && (
+          <section className="datosPersonales">
+            <div className="double__form">
+              <div className="input-field">
+                <input type="text" value={user.profile?.first_name ?? "Sin registrar"} readOnly placeholder=""/>
+                <label>Nombres</label>
+              </div>
+
+              <div className="input-field">
+                <input type="text" value={user.profile?.last_name ?? "Sin registrar"} readOnly placeholder=""/>
+                <label>Apellidos</label>
+              </div>
+            </div>
+
+            <div className="double__form">
+              <div className="input-field">
+                <input type="text" value={user.profile?.district ?? "Sin registrar"} readOnly placeholder="" />
+                <label>Distrito</label>
+              </div>
+
+              <div className="input-field">
+                <input type="text" value={civilStatusName} readOnly placeholder="" />
+                <label>Estado civil</label>
+              </div>
+            </div>
+
+            <div className="double__form">
+              <div className="input-field">
+                <input
+                  type="text"
+                  value={user.profile?.birth_date?.slice(0, 10) ?? "Sin registrar"}
+                  readOnly
+                  placeholder=""
+                />
+                <label>Fecha de nacimiento</label>
+              </div>
+
+              <div className="input-field">
+                <input
+                  type="text"
+                  value={user.profile?.hire_date?.slice(0, 10) ?? "Sin registrar"}
+                  readOnly
+                  placeholder=""
+                />
+                <label>Fecha de ingreso</label>
+              </div>
+            </div>
+
+            <div className="input-field">
+              <input
+                type="text"
+                value={user.profile?.profile_photo ? "Registrada" : "Sin registrar"}
+                readOnly
+                placeholder=""
+              />
+              <label>Foto</label>
+            </div>
+
+            <button onClick={() => setIsModalPersonalOpen(true)}>
+              Editar Datos Personales
+            </button>
+          </section>
+        )}
+
+        {/* PREFERENCIAS */}
+        {activeTab === "preferencias" && (
+          <section className="datosPreferencias">
+            {preferences ? (
+              <>
+                <h3>Música</h3>
+                <div className="double__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.music?.genre ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Género</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.music?.song ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Canción</label>
+                  </div>
+                </div>
+
+                <h3>Astrología</h3>
+                <div className="double__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.astrology?.zodiac_sign ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Signo zodiacal</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.astrology?.moon_sign ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Signo lunar</label>
+                  </div>
+                </div>
+
+                <div className="double__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.astrology?.sun_sign ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Signo solar</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.astrology?.rising_sign ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Ascendente</label>
+                  </div>
+                </div>
+
+                <h3>Deportes</h3>
+                <div className="double__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.sports?.sport ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Deporte</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.sports?.team ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Equipo</label>
+                  </div>
+                </div>
+
+                <h3>Entretenimiento</h3>
+                <div className="triple__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.entertainment?.movie ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Película</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.entertainment?.movie_genre ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Género</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.entertainment?.superhero ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Superhéroe</label>
+                  </div>
+                </div>
+
+                <h3>Mascotas</h3>
+                <div className="double__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.pets?.pet ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Mascota</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.pets?.favorite_animal ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Animal favorito</label>
+                  </div>
+                </div>
+
+                <h3>Extra</h3>
+                <div className="triple__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.extra?.crush ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Crush</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.extra?.season ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Estación</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.extra?.hobby ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Hobby</label>
+                  </div>
+                </div>
+
+                <h3>Comida</h3>
+                <div className="triple__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.food?.chicken ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Pollo</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.food?.dessert ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Postre</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.food?.drink ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Bebida</label>
+                  </div>
+                </div>
+
+                <div className="double__form">
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.food?.alcoholic_drink ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Bebida alcohólica</label>
+                  </div>
+
+                  <div className="input-field">
+                    <input
+                      type="text"
+                      value={preferences.food?.fruit ?? "Sin registrar"}
+                      readOnly
+                      placeholder=""
+                    />
+                    <label>Fruta</label>
+                  </div>
+                </div>
+
+                <button onClick={() => setIsModalPreferencesOpen(true)}>
+                  Editar Preferencias
+                </button>
+              </>
+            ) : (
+              <p>Cargando preferencias...</p>
+            )}
+          </section>
+        )}
+      </div>
 
       {/* Modal Datos Personales */}
       {isModalPersonalOpen && (
@@ -220,8 +581,8 @@ export default function Profile() {
               <button type="submit" disabled={isSaving}>
                 {isSaving ? "Guardando..." : "Guardar"}
               </button>
-              <button type="button" onClick={() => setIsModalPersonalOpen(false)} disabled={isSaving}>
-                Cancelar
+              <button className="closeForm" type="button" onClick={() => setIsModalPersonalOpen(false)} disabled={isSaving}>
+                X
               </button>
             </form>
           </div>
@@ -503,7 +864,7 @@ export default function Profile() {
               </div>
 
               <button type="submit" disabled={isSaving}>{isSaving ? "Guardando..." : "Guardar"}</button>
-              <button type="button" onClick={() => setIsModalPreferencesOpen(false)} disabled={isSaving}>Cancelar</button>
+              <button className="closeForm" type="button" onClick={() => setIsModalPreferencesOpen(false)} disabled={isSaving}>X</button>
             </form>
           </div>
         </div>

@@ -1,0 +1,21 @@
+.tabsPerfil {
+    
+}
+.tabsPerfil button{
+    background-color: transparent;
+    border-radius: 0;
+    width: 11rem;
+    font-size: 1rem;
+    padding: 1rem;
+    font-weight: 550;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid var(--gray);
+    color: var(--gray);
+}
+.tabsPerfil button.active {
+    color: var(--secundary);
+    border-bottom: 2px solid var(--secundary);
+}
+.ctnPerfil .ctnPerfilDatos{
+    padding: 1.5rem 0;
+}

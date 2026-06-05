@@ -6,13 +6,14 @@
     box-sizing: border-box;
 }
 :root{
-    --primary: #095df1;
     --primary: #052659;
+    --secundary: #0078D4;
+    --secundary-alt: #3B82F6;
     --alt: #0a2777;
-    --secundary: #0a2777;
     --white: white;
     --border-radius: 0.65rem;
     --padding: 0.5rem 1rem;
+    --gray: #b0b0b0;
     /* FOMRULARIO */
     --formulario-primario: #8d8d8d;
     --formulario-borde: black;
@@ -42,9 +43,6 @@
 }
 button{
     border: none;
-    padding: 5px 10px;
-    border-radius: var(--border-radius);
-    height: 2.4rem;
     cursor: pointer;
 }
 p{
@@ -86,4 +84,17 @@ h3{
     border-radius: var(--border-radius);
     max-height: 80%;
     overflow-y: auto;
+}
+.closeForm{
+    position: absolute;
+    right: 0;
+    top: 0;
+    border-radius: 0 0 0 1rem;
+    width: 2rem;
+    height: 2rem;
+}
+.ctnPerfil section{
+    display: flex;
+    flex-direction: column;
+    gap: 0.60rem;
 }
