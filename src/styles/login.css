@@ -5,9 +5,10 @@ form{
     display: flex;
     flex-direction: column;
     gap: 10px;
+    align-items: center;
 }
 form button{
-    background-color: var(--primary);
+    background-color: var(--secundary);
     color: white;
 }
 .triple__form {
@@ -31,6 +32,9 @@ form button{
 .input-field {
     position: relative;
     width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .input-field textarea{
@@ -181,4 +185,9 @@ form button{
     justify-content: center;
     padding: 1rem;
     border-radius: var(--border-radius);
+}
+
+.ctnLogin button{
+    width: fit-content;
+    font-weight: 600;
 }

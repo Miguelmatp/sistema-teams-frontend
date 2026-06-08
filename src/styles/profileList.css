@@ -1,0 +1,54 @@
+.profilesContainer{
+    display: flex;
+    gap: 1rem;
+}
+.profilesContainer .profileCard{
+    box-shadow: 0 0 0.3rem var(--gray-one);
+    padding: 1rem;
+    border-radius: 1rem;
+    width: 20rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.profilesContainer .profileCard .ctnImg{
+    border-radius: 50%;
+    overflow: hidden;
+    height: 6rem;
+    width:  6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid black;
+}
+.profilesContainer .profileCard .ctnImg img{
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+.profilesContainer .profileCard .ctnImg{
+
+}
+.profilesContainer .profileCard h3.name{
+    
+}
+.profilesContainer .profileCard .role{
+    font-size: 1rem;
+    color: var(--form-txt-disabled);
+    font-weight: 500;
+}
+.profilesContainer .profileCard .team{
+    font-size: 1rem;
+    color: var(--secundary);
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 0.5rem;
+    border: 1px solid var(--secundary);
+}
+.profilesContainer .btnSubmit{
+    width: 10rem !important;
+    font-size: 1rem;
+    font-weight: 600;
+
+}

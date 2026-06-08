@@ -11,6 +11,7 @@ export interface UserProfile {
   civil_status_id?: number | null;
   profile_photo?: string | null;
   job_title?: string | null;
+  phone?: string | null;
 }
 
 export interface Area {

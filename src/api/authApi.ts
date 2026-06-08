@@ -28,6 +28,7 @@ export interface UpdateMyProfilePayload {
   first_name: string;
   last_name: string | null;
   district: string | null;
+  phone: string | null;
   birth_date: string | null;
   hire_date: string | null;
   profile_photo: string | null;

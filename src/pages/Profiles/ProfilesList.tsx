@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { getUsersRequest } from "../../api/usersApi";
 import type { User } from "../../types/user";
+import "../../styles/profileList.css"
 
 export default function ProfilesList() {
   const [users, setUsers] = useState<User[]>([]);
@@ -24,28 +25,31 @@ export default function ProfilesList() {
       <div className="profilesContainer">
         {users.map((user) => (
           <div key={user.id} className="profileCard">
-            {/* Imagen */}
-            <img src={user.profile?.profile_photo || ""} alt={`Foto de ${user.profile?.first_name ?? user.name}`} className="profilePhoto" />
+            <div className="ctnImg">
+              <img src={user.profile?.profile_photo || ""} alt={`Foto de ${user.profile?.first_name ?? user.name}`} className="profilePhoto"/>
+            </div>
 
-            {/* Nombre */}
-            <h2 className="profileName">{user.profile?.first_name ?? user.name}</h2>
+            <h3 className="name">
+              {user.profile?.first_name ?? user.name}
+            </h3>
 
-            {/* Cargo */}
-            <p className="profileRole">{user.profile?.job_title ?? "Sin cargo"}</p>
-
-            {/* Area / subarea */}
-            <p className="profileArea">
-              {user.subArea?.name ? `${user.subArea?.area?.name} > ${user.subArea?.name}` : "Sin área"}
+            <p className="role">
+              {user.profile?.job_title ?? "Sin cargo"}
             </p>
 
-            {/* Email */}
+            <p className="team">
+              {user.sub_area?.name ? `${user.sub_area.name}` : "Sin área"}
+            </p>
+            <br></br>
+            {/* <p className="team">
+              {user.sub_area?.name
+                ? `${user.sub_area?.area?.name ?? "Sin área"} > ${user.sub_area.name}`
+                : "Sin área"}
+            </p> */}
+
             <p className="profileEmail">{user.email}</p>
 
-            {/* Rol */}
-            <span className="profileUserRole">{user.role?.name}</span>
-
-            {/* Botón */}
-            <Link to={`/profiles/${user.id}`} className="viewProfileBtn">
+            <Link to={`/profiles/${user.id}`} className="btnSubmit">
               Ver perfil
             </Link>
           </div>
